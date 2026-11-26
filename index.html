@@ -154,7 +154,7 @@ form.addEventListener('submit', async e => {
     { center: Math.PI * 0.15, spread: Math.PI * 0.40, count: 3 },
   ];
   const ROOT_CHILDREN = 22;
-  const BRANCH_MIN = 0, BRANCH_MAX = 3;
+  const BRANCH_MIN = 2, BRANCH_MAX = 3, LEAF_CHANCE = 0.4;
   const ANGLE_JITTER = 0.24, SUBTREE_SWAY = 0.28;
   const NODE_SIZE_ROOT = 1.2, NODE_SIZE = 1.2;
   const EDGE_WIDTH = 0.7;
@@ -197,7 +197,8 @@ form.addEventListener('submit', async e => {
   for (let d = 2; d <= LEVELS; d++) {
     const next = [];
     for (const p of frontier) {
-      const k = Math.floor(BRANCH_MIN + Math.random() * (BRANCH_MAX - BRANCH_MIN + 1));
+      const k = Math.random() < LEAF_CHANCE ? 0
+              : Math.floor(BRANCH_MIN + Math.random() * (BRANCH_MAX - BRANCH_MIN + 1));
       for (let i = 0; i < k; i++) {
         const c = addNode(p, d);
         edges.push({ a: p, b: c });
